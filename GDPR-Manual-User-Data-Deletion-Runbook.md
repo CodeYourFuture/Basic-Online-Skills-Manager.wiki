@@ -32,7 +32,6 @@ Repeat the following database procedure for **each environment** (`prod`, `stagi
 ```sql
 BEGIN;
 
--- Wrap in a safe block.
 DO $$ 
 DECLARE
     target_email TEXT := 'target@example.com';
@@ -55,7 +54,7 @@ BEGIN
     WHERE LOWER(email) = LOWER(target_email)
       AND id NOT IN (SELECT DISTINCT user_id FROM audit_log);
 
-    -- Anonyme the user row if they DO have audit_log history
+    -- Anonymise the user row if they DO have audit_log history
     UPDATE users
     SET
       email = 'deleted-' || id || '@redacted.local',
@@ -65,13 +64,11 @@ BEGIN
     WHERE LOWER(email) = LOWER(target_email);
 
 EXCEPTION WHEN OTHERS THEN
-    -- If any error occurs, automatically rollback the entire transaction
-    RAISE NOTICE 'Error encountered during GDPR deletion, rolling back transaction: %', SQLERRM;
-    ROLLBACK;
-    RETURN;
+    -- Re-raising to automatically aborts the outer BEGIN transaction
+    RAISE NOTICE 'Error encountered during GDPR deletion: %', SQLERRM;
+    RAISE;
 END $$;
 
--- If no exception occurred, commit the transaction
 COMMIT;
 ```
 
@@ -81,6 +78,8 @@ COMMIT;
    SELECT id, contact_name, contact_email FROM courses WHERE LOWER(contact_email) = LOWER('target@example.com');
    ```
    Both queries must return `0 rows`.
+
+4. **Manually check free-text fields:** Automated queries only target structured email columns. Search free-text fields across relevant tables (e.g., course descriptions, notes) using `ILIKE` for both the individual's **email address** and **full name**, and manually redact any occurrences found.
 
 ---
 
