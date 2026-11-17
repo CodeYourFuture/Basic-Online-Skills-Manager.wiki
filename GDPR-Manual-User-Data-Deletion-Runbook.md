@@ -5,7 +5,7 @@ Under **UK GDPR (Article 17 – Right to Erasure)**, individuals have the right 
 
 * **Applies to individuals only:** This right applies strictly to natural persons (individual users or course contacts), not companies, commercial partners, or charities.
 * **Legitimate retention (Audit Trail):** Under UK GDPR Article 17(3), we have a legitimate operational and compliance requirement to retain non-identifiable system audit logs. Where a user has historical entries in `audit_log`, their personal identifiers (email address) are permanently anonymised rather than breaking relational integrity.
-* **Rolling backups:** Existing encrypted backups do **not** require surgical modification, as older snapshots are automatically overwritten under our rolling backup retention policy.
+* **Rolling backups & restores:** Existing encrypted backups do **not** require surgical modification, as older snapshots are automatically overwritten under our rolling backup retention policy. **However, if a database is ever restored from a backup, this deletion runbook must be re-run for any prior erasure requests** to ensure previously deleted PII is not reintroduced.
 
 ---
 
@@ -98,7 +98,9 @@ Ensure no references to the individual's email address remain in active applicat
      ```bash
      docker logs <container_name> 2>&1 | grep -i "target@example.com"
      ```
-   * If matches appear in active container logs, restart/recreate the container (or clear the container log file on the host) so the ephemeral buffer is flushed.
+* If matches appear in active container logs, trigger a **full redeploy** of the application in Coolify (rather than a simple container restart) so the container log stream is properly cleared.
+
+> **Known Limitation (Transient Execution Logs):** While this process scrubs application and container logs, executing manual `psql` commands or encountering database query errors can leave transient PII traces in PostgreSQL error logs or operator shell history. We accept this minor residual risk until application logging is fully refactored to use `user_id` only (tracked in #189).
 
 ---
 
