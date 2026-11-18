@@ -23,9 +23,9 @@ Before executing this procedure, ensure you have:
 
 Repeat the following database procedure for **each environment** (`prod`, `staging`, and `dev`):
 
-1. Connect to the target PostgreSQL database via your hosting dashboard or CLI:
+1. Connect to the target PostgreSQL database via your hosting dashboard or CLI with command history disabled:
    ```bash
-   psql "$DATABASE_URL"
+   psql -n "$DATABASE_URL"
    ```
 2. Replace `'target@example.com'` with the individual's exact email address in the atomic transaction below and execute it:
 
@@ -71,6 +71,7 @@ END $$;
 
 COMMIT;
 ```
+Verify execution result: Check the last line psql prints. COMMIT means the changes were saved. ROLLBACK means the run failed and nothing was changed: read the error above it, fix the cause, and run it again.
 
 3. **Verify zero remaining PII** in the database by running:
    ```sql
@@ -88,22 +89,36 @@ COMMIT;
 Ensure no references to the individual's email address remain in active application or container logs across `prod`, `staging`, and `dev`
 
 1. Access the hosting environment (e.g., via Coolify dashboard or SSH into the host server)
-2. Search persistent application log files for the user's email address:
+2. Load the target email into a temporary shell variable so it is **not** saved in `~/.bash_history`:
    ```bash
-   grep -rni "target@example.com" /var/log/
+   read -r EMAIL
    ```
    If any file logs contain the email address, redact those lines or rotate/truncate the stale log files.
-3. For ephemeral Docker/Coolify container stdout/stderr logs:
+3. Search persistent application log files for the user's email address:
+   ```bash
+       grep -rniF "$EMAIL" /var/log/
+    ```
+  
+4. For ephemeral Docker/Coolify container stdout/stderr logs:
    * Inspect recent container logs to confirm no email PII is exposed:
-     ```bash
-     docker logs <container_name> 2>&1 | grep -i "target@example.com"
-     ```
+    ```bash
+    docker logs <container_name> 2>&1 | grep -iF "$EMAIL"
+    ```
 * If matches appear in active container logs, trigger a **full redeploy** of the application in Coolify (rather than a simple container restart) so the container log stream is properly cleared.
+* Clear the shell variable when finished:
+    ```bash
+    unset EMAIL
+     ```
 
-> **Known Limitation (Transient Execution Logs):** While this process scrubs application and container logs, executing manual `psql` commands or encountering database query errors can leave transient PII traces in PostgreSQL error logs or operator shell history. We accept this minor residual risk until application logging is fully refactored to use `user_id` only (tracked in #189).
-
+> **Known Limitation (Failed Query Logs):** With `psql -n` and `read -r EMAIL` in place, manual commands stay out of shell and `psql` history. However, if a SQL statement fails during execution, PostgreSQL's server error log may record the failed query statement (including the email address).
 ---
-
+```markdown
 ## Step 3: Confirmation & Record Keeping
 1. Confirm all three environments (`prod`, `staging`, `dev`) and their logs have been verified clean.
-2. Notify the CYF administrative contact that the erasure request is complete so they can formally respond to the individual within the statutory 1-month UK GDPR window (do **not** record the deleted user's email in the confirmation ticket).
+2. Notify the CYF administrative contact that the erasure request is complete so they can formally respond to the individual within the statutory 1-month UK GDPR window.
+3. Update the internal confirmation ticket with the following details (**do not** record the user's email or name in the ticket):
+   * **Request reference** (from the CYF admin's request log—used to identify which erasures to re-apply if a database restore is ever        needed)
+   * **Date received** and **date completed**
+   * **Environments completed** (`prod`, `staging`, `dev`) and the **outcome** in each (`deleted` or `anonymised`)
+   * **Step 2 log checks** confirmed completed
+   * **Engineer who executed the runbook**
