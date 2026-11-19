@@ -112,7 +112,6 @@ Ensure no references to the individual's email address remain in active applicat
 
 > **Known Limitation (Failed Query Logs):** With `psql -n` and `read -r EMAIL` in place, manual commands stay out of shell and `psql` history. However, if a SQL statement fails during execution, PostgreSQL's server error log may record the failed query statement (including the email address).
 ---
-```markdown
 ## Step 3: Confirmation & Record Keeping
 1. Confirm all three environments (`prod`, `staging`, `dev`) and their logs have been verified clean.
 2. Notify the CYF administrative contact that the erasure request is complete so they can formally respond to the individual within the statutory 1-month UK GDPR window.
