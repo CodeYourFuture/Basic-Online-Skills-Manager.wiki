@@ -80,8 +80,38 @@ Verify execution result: Check the last line psql prints. COMMIT means the chang
    ```
    Both queries must return `0 rows`.
 
-4. **Manually check free-text fields: Automated queries only target structured email columns. Search all free-text fields (venue_address, contact_name, client_group_description, tech_level, goal, lunch_arrangement, expenses_notes, and note) using ILIKE for both the individual's email address and full name, and manually redact any occurrences found
+4. **Manually check free-text fields***: Automated queries only target structured email columns. Search all free-text fields (venue_address, contact_name, client_group_description, tech_level, goal, lunch_arrangement, expenses_notes, and note) using ILIKE for both the individual's email address and full name, and manually redact any occurrences found
 
+```sql
+   -- Search free-text course fields by email address
+   SELECT id, course_name, venue_address, contact_name, client_group_description,
+          tech_level, goal, lunch_arrangement, expenses_notes, note
+   FROM courses
+   WHERE venue_address ILIKE '%' || :'email' || '%'
+      OR contact_name ILIKE '%' || :'email' || '%'
+      OR client_group_description ILIKE '%' || :'email' || '%'
+      OR tech_level ILIKE '%' || :'email' || '%'
+      OR goal ILIKE '%' || :'email' || '%'
+      OR lunch_arrangement ILIKE '%' || :'email' || '%'
+      OR expenses_notes ILIKE '%' || :'email' || '%'
+      OR note ILIKE '%' || :'email' || '%';
+
+   -- Search free-text course fields by full name (SKIP if full name was not provided)
+   SELECT id, course_name, venue_address, contact_name, client_group_description,
+          tech_level, goal, lunch_arrangement, expenses_notes, note
+   FROM courses
+   WHERE TRIM(:'full_name') <> ''
+     AND (
+          venue_address ILIKE '%' || :'full_name' || '%'
+       OR contact_name ILIKE '%' || :'full_name' || '%'
+       OR client_group_description ILIKE '%' || :'full_name' || '%'
+       OR tech_level ILIKE '%' || :'full_name' || '%'
+       OR goal ILIKE '%' || :'full_name' || '%'
+       OR lunch_arrangement ILIKE '%' || :'full_name' || '%'
+       OR expenses_notes ILIKE '%' || :'full_name' || '%'
+       OR note ILIKE '%' || :'full_name' || '%'
+      );
+```
 ---
 
 ## Step 2: Scrub PII from Application & Hosting Logs
