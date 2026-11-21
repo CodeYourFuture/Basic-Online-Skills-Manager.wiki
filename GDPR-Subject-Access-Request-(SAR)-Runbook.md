@@ -18,11 +18,12 @@ Before executing this procedure, ensure you have:
 
 ## Step 1: Locate PII in the Production Database
 
-1. Load the requester's email (and full name, if provided) into temporary shell variables on your host/CLI so they are not saved in plain text in shell history, then connect to Production PostgreSQL with `psql` history disabled (`-n`):
+1. Load the requester's email (and full name, only if provided) into temporary shell variables on your host/CLI so they are not saved in plain text in shell history, then connect to Production PostgreSQL with `psql` history disabled (`-n`):
 
 
 ```bash
 read -r EMAIL
+# Only run the next line if the requester's full name is known (do NOT press Enter with an empty value):
 read -r FULL_NAME
 psql -n "$DATABASE_URL" -v email="$EMAIL" -v full_name="$FULL_NAME"
 ```
@@ -62,7 +63,7 @@ FROM courses
 WHERE LOWER(contact_email) = LOWER(:'email');
 ```
 
-3. Search free-text columns in courses: Check contact_name, client_group_description, expenses_notes, note, venue_address, tech_level, goal, lunch_arrangement (and run a second check with their full name if known):
+3. Search free-text columns in courses: Check contact_name, client_group_description, expenses_notes, note, venue_address, tech_level, goal, and lunch_arrangement using $EMAIL. Skip the second query completely if FULL_NAME was not provided (an empty string '' would match '%%' across all rows):
 
 ```sql
 -- Search by email address across all free-text course fields
@@ -78,18 +79,21 @@ WHERE venue_address ILIKE '%' || :'email' || '%'
    OR expenses_notes ILIKE '%' || :'email' || '%'
    OR note ILIKE '%' || :'email' || '%';
 
--- Search by full name across all free-text course fields (run when FULL_NAME is provided)
+-- Search by full name across all free-text course fields (SKIP this query if FULL_NAME is empty)
 SELECT id, course_name, venue_address, contact_name, client_group_description,
        tech_level, goal, lunch_arrangement, expenses_notes, note
 FROM courses
-WHERE venue_address ILIKE '%' || :'full_name' || '%'
-   OR contact_name ILIKE '%' || :'full_name' || '%'
-   OR client_group_description ILIKE '%' || :'full_name' || '%'
-   OR tech_level ILIKE '%' || :'full_name' || '%'
-   OR goal ILIKE '%' || :'full_name' || '%'
-   OR lunch_arrangement ILIKE '%' || :'full_name' || '%'
-   OR expenses_notes ILIKE '%' || :'full_name' || '%'
-   OR note ILIKE '%' || :'full_name' || '%';
+WHERE TRIM(:'full_name') <> ''
+  AND (
+       venue_address ILIKE '%' || :'full_name' || '%'
+    OR contact_name ILIKE '%' || :'full_name' || '%'
+    OR client_group_description ILIKE '%' || :'full_name' || '%'
+    OR tech_level ILIKE '%' || :'full_name' || '%'
+    OR goal ILIKE '%' || :'full_name' || '%'
+    OR lunch_arrangement ILIKE '%' || :'full_name' || '%'
+    OR expenses_notes ILIKE '%' || :'full_name' || '%'
+    OR note ILIKE '%' || :'full_name' || '%'
+  );
 ```
 4. Exit psql (\q) once all queries have been exported/recorded, keeping $EMAIL and $FULL_NAME set in your shell for Step 2.
 
