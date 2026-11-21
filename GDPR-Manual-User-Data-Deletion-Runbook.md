@@ -80,7 +80,7 @@ Verify execution result: Check the last line psql prints. COMMIT means the chang
    ```
    Both queries must return `0 rows`.
 
-4. **Manually check free-text fields:** Automated queries only target structured email columns. Search free-text fields across relevant tables (e.g., course descriptions, notes) using `ILIKE` for both the individual's **email address** and **full name**, and manually redact any occurrences found.
+4. **Manually check free-text fields:** Automated queries only target structured email columns. Search free-text fields across relevant tables (Check client_group_description, expenses_notes, and note for the requester's email address) using `ILIKE` for both the individual's **email address** and **full name**, and manually redact any occurrences found.
 
 ---
 
