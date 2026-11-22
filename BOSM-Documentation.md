@@ -471,27 +471,12 @@ erDiagram
     }
     courses {
         uuid id PK
-        text course_name
         uuid commercial_org_id FK
         uuid outreach_org_id FK
-        text account_name
-        text contract_name
-        int trainee_target
-        date deadline
-        text city
         text status
+        date deadline
         date start_date
         date end_date
-        text venue_address
-        text contact_name
-        text contact_email
-        text client_group_description
-        text tech_level
-        text goal
-        text lunch_arrangement
-        text expenses_notes
-        text note
-        timestamptz created_at
     }
     audit_log {
         uuid id PK
@@ -507,7 +492,6 @@ erDiagram
         text token_hash UK
         timestamptz expires_at
         timestamptz used_at
-        timestamptz created_at
     }
 ```
  
