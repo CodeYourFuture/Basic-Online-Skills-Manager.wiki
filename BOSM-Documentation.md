@@ -22,7 +22,7 @@ flowchart LR
     F -->|CYF staff: Complete| G[course_completed]
 ```
  
-See [[Course Lifecycle]] for the full details.
+See [Course Lifecycle](#course-lifecycle) for the full details.
  
 ## Tech stack
  
@@ -36,24 +36,20 @@ See [[Course Lifecycle]] for the full details.
 | API docs | Swagger UI at `/docs` on the server |
 | Deployment | Docker images on CYF's Coolify |
  
-## Wiki contents
+## Contents
  
-1. **Getting started**
-   - [[Getting Started]]: run BOSM on your machine
-   - [[Repository Structure]]: what lives where
-2. **Architecture**
-   - [[Architecture]]: how the client, server, shared package and database fit together
-   - [[Database Schema]]: tables, columns and relationships
-   - [[Course Lifecycle]]: statuses and who can change them
-3. **Features**
-   - [[Authentication]]: magic link login, sessions and roles
-   - [[API Reference]]: every endpoint, who can call it, and what it returns
-   - [[Frontend]]: routes, pages for each role, and shared components
-4. **Quality and delivery**
-   - [[Testing and CI]]: running tests and what the workflows check
-   - [[Deployment]]: Docker, Coolify, staging and production
-   - [[Contributing]]: branches, pull requests and Swagger docs
-5. [[Glossary]]
+1. [Getting Started](#getting-started)
+2. [Repository Structure](#repository-structure)
+3. [Architecture](#architecture)
+4. [Database Schema](#database-schema)
+5. [Course Lifecycle](#course-lifecycle)
+6. [Authentication](#authentication)
+7. [API Reference](#api-reference)
+8. [Frontend](#frontend)
+9. [Testing and CI](#testing-and-ci)
+10. [Deployment](#deployment)
+11. [Contributing](#contributing)
+12. [Glossary](#glossary)
 ## Design and prototypes
  
 The user journeys were designed in Figma before development:
@@ -61,35 +57,13 @@ The user journeys were designed in Figma before development:
 - [Commercial Partner prototype](https://www.figma.com/make/du3He66GOp6V2KLF6NAtUQ/Commercial-Partner-User-Journey?t=jp4eBfJFVN9VCzVd-1)
 - [Outreach Partner prototype](https://www.figma.com/make/sJdd1T9QqUjHXSs4NWwQjS/Outreach-Partner-User-Journey?t=xcCGIw2Y7PiqTumD-1)
 - [CYF Staff prototype](https://www.figma.com/make/1L5UjJkAyFvi52ZRiHj7qX/CYF-Staff-User-Journey?t=pdmH94EVYDZk5W7N-1)
-
 ---
-**[[Home]]**
  
-**Getting started**
-- [[Getting Started]]
-- [[Repository Structure]]
-**Architecture**
-- [[Architecture]]
-- [[Database Schema]]
-- [[Course Lifecycle]]
-**Features**
-- [[Authentication]]
-- [[API Reference]]
-- [[Frontend]]
-**Quality and delivery**
-- [[Testing and CI]]
-- [[Deployment]]
-- [[Contributing]]
-**Reference**
-- [[Glossary]]
- 
----
-
-# Getting Started
+## Getting Started
  
 This page explains how to run BOSM on your own machine.
  
-## Prerequisites
+### Prerequisites
  
 - **Node.js 24.22.3 or later** (the version is pinned in `.nvmrc`). Use [nvm](https://github.com/nvm-sh/nvm):
 ```bash
@@ -99,7 +73,7 @@ nvm use
 - **npm** (comes with Node)
 - **PostgreSQL**, either installed locally or a development database your team gives you
 - **Git**
-## 1. Clone and install
+### 1. Clone and install
  
 BOSM is an **npm workspaces** monorepo. Install everything once, from the **repo root**:
  
@@ -112,7 +86,7 @@ npm install
  
 This installs the dependencies for `client`, `server` and `shared`, and links `@bosm/shared` into both apps.
  
-## 2. Build the shared package
+### 2. Build the shared package
  
 `@bosm/shared` is consumed as compiled JavaScript (`shared/dist`), so build it once after installing, and again whenever you change `shared/index.ts`:
  
@@ -120,7 +94,7 @@ This installs the dependencies for `client`, `server` and `shared`, and links `@
 npm run build -w shared
 ```
  
-## 3. Set up a database
+### 3. Set up a database
  
 Create an empty Postgres database for development, then create the tables from the schema file:
  
@@ -142,9 +116,9 @@ SELECT 'dev1@' || email_domain, id FROM organisations;
  
 This gives you one login per role, for example `dev1@cyf-staff.example`.
  
-## 4. Configure environment variables
+### 4. Configure environment variables
  
-### Server: `server/.env`
+#### Server: `server/.env`
  
 ```dotenv
 DATABASE_URL=postgres://<user>:<password>@<host>:<port>/<database>
@@ -164,7 +138,7 @@ Leave `NODE_ENV` unset locally. When it isn't `production`:
 - the magic link is **printed in the server terminal** instead of emailed
 - the database connection doesn't use SSL
 - the session cookie works over plain `http://localhost`
-### Client: `client/.env`
+#### Client: `client/.env`
  
 ```dotenv
 VITE_API_BASE_URL=http://localhost:3000
@@ -174,7 +148,7 @@ Without this, the client falls back to the **production** API URL.
  
 > Never commit `.env` files. They're already in `.gitignore`.
  
-## 5. Run it
+### 5. Run it
  
 Use two terminals:
  
@@ -192,7 +166,7 @@ npm run dev        # http://localhost:5173
  
 Check the server is up at http://localhost:3000/health. You should see `{"ok":true,"message":"Server is healthy"}`.
  
-## 6. Log in
+### 6. Log in
  
 1. Open http://localhost:5173. You'll be redirected to `/login`.
 2. Enter one of your fake users, for example `dev1@cyf-staff.example`.
@@ -203,7 +177,7 @@ CLICK TO LOGIN: http://localhost:5173/verify?token=...
 EXPIRES IN: 5 min
 ```
 4. Open that link. You'll land on the dashboard for that user's role.
-## Useful commands
+### Useful commands
  
 | Where | Command | What it does |
 |---|---|---|
@@ -218,18 +192,19 @@ EXPIRES IN: 5 min
 | `client/` | `npm run lint` | Run ESLint |
 | either | `npm run format` | Format the code with Prettier |
  
-## API docs
+### API docs
  
 With the server running, open http://localhost:3000/docs for the Swagger UI.
  
-## Next steps
+### Next steps
  
-- [[Repository Structure]] to find your way around the code
-- [[Contributing]] before you open your first pull request
+- [Repository Structure](#repository-structure) to find your way around the code
+- [Contributing](#contributing) before you open your first pull request
+[Back to top](#basic-online-skills-manager-bosm)
  
---- 
-
-# Repository Structure
+---
+ 
+## Repository Structure
  
 BOSM is one repository with three npm workspaces: `client`, `server` and `shared`.
  
@@ -250,7 +225,7 @@ Basic-Online-Skills-Manager/
 └── SCREENSHOTS.md
 ```
  
-## `shared/`
+### `shared/`
  
 ```
 shared/
@@ -259,9 +234,9 @@ shared/
 └── tsconfig.json    # Compiles index.ts to dist/ (CommonJS + type declarations)
 ```
  
-Both apps depend on it with `"@bosm/shared": "*"`, so a value like `CourseStatus.REQUEST_OPEN` means the same thing on the client and the server. See [Architecture](Architecture#the-shared-package).
+Both apps depend on it with `"@bosm/shared": "*"`, so a value like `CourseStatus.REQUEST_OPEN` means the same thing on the client and the server. See [Architecture](#the-shared-package).
  
-## `server/`
+### `server/`
  
 ```
 server/
@@ -299,7 +274,7 @@ server/
 | `data/` | Database connection, schema and row types. |
 | `lib/` | Server-only helpers. |
  
-## `client/`
+### `client/`
  
 ```
 client/
@@ -333,7 +308,7 @@ client/
 | `lib/constants/` | Data that configures the UI but doesn't render anything. |
 | `utils/` | Small pure functions. |
  
-## Configuration files
+### Configuration files
  
 | File | Purpose |
 |---|---|
@@ -343,16 +318,17 @@ client/
 | `tsconfig.json` | TypeScript settings for each workspace |
 | `vitest.config.ts` / `vite.config.ts` | Test and build settings |
 | `eslint.config.js` | Lint rules for the client |
-| `Dockerfile` | How each app's production image is built. See [[Deployment]]. |
+| `Dockerfile` | How each app's production image is built. See [Deployment](#deployment). |
 | `.dockerignore` (root) | Files Docker must never receive, such as `.env` |
 | `.env` | Local secrets. Never committed. |
  
-
---- 
-
-# Architecture
+[Back to top](#basic-online-skills-manager-bosm)
  
-## Overview
+---
+ 
+## Architecture
+ 
+### Overview
  
 ```mermaid
 flowchart LR
@@ -368,7 +344,7 @@ flowchart LR
 - The **server** is an Express API. It holds all the business rules and is the only part that talks to the database.
 - The **browser** calls the API directly. The session is a JWT stored in an **httpOnly cookie**, sent with every request (`withCredentials: true`).
 - **`@bosm/shared`** holds the enums both sides must agree on.
-## Request flow
+### Request flow
  
 Example: a CYF staff member opens the Request Pipeline.
  
@@ -398,7 +374,7 @@ sequenceDiagram
  
 On the client, an Axios interceptor in `authApi.ts` reads `redirectRoute` from a 401 or 403 response and sends the browser there.
  
-## Server
+### Server
  
 - **Entry:** `index.ts` loads `.env` and starts `app.ts` on `PORT` (default 3000).
 - **Global middleware** in `app.ts`:
@@ -406,19 +382,19 @@ On the client, an Axios interceptor in `authApi.ts` reads `redirectRoute` from a
   - `express.json()` and `express.urlencoded()` parse request bodies
   - `cookie-parser` makes the session cookie available as `req.cookies.token`
   - `x-powered-by` is disabled
-- **Routes:** each protected route is registered with `authorizeRole(<role>)` and a handler from `src/api/`. Auth routes are mounted under `/auth`. See [[API Reference]].
+- **Routes:** each protected route is registered with `authorizeRole(<role>)` and a handler from `src/api/`. Auth routes are mounted under `/auth`. See [API Reference](#api-reference).
 - **Validation:** request bodies are validated with **Zod**. Invalid input returns `400` with the first error message.
 - **Writes use transactions:** every endpoint that changes data runs `BEGIN`, the change, an `audit_log` insert, then `COMMIT`. Any error runs `ROLLBACK`, so a change is never saved without its audit entry.
 - **Errors:** unexpected errors are logged on the server and return a generic `500`, so internal details aren't sent to the browser.
-## Database access
+### Database access
  
 `data/connection.ts` creates a single `pg` connection pool from `DATABASE_URL`. The server won't start without it.
  
 - In production (`NODE_ENV=production`) the pool uses SSL. Locally it doesn't.
 - Handlers use parameterised queries (`$1`, `$2`), never string concatenation, to prevent SQL injection.
-See [[Database Schema]] for the tables.
+See [Database Schema](#database-schema) for the tables.
  
-## The shared package
+### The shared package
  
 `shared/index.ts` defines two enums:
  
@@ -444,30 +420,30 @@ How it's used:
 - It's an npm workspace, linked into `node_modules/@bosm/shared`.
 - It's compiled with `tsc` to `shared/dist` (CommonJS plus `.d.ts` types). `package.json` points `main` and `types` at `dist`.
 - Plain Node can't run TypeScript `enum`s, so the **compiled** output is what the server uses at runtime.
-- Both Dockerfiles build `shared` before building the app. See [[Deployment]].
+- Both Dockerfiles build `shared` before building the app. See [Deployment](#deployment).
 To add a value, edit `shared/index.ts`, run `npm run build -w shared`, and update anything that switches on the enum, such as the status colours in `client/src/lib/constants/statusStyles.ts`.
  
-## Client
+### Client
  
-- **Routing:** `App.tsx` defines public routes (`/login`, `/verify`, `/`) and one protected section per role. See [[Frontend]].
+- **Routing:** `App.tsx` defines public routes (`/login`, `/verify`, `/`) and one protected section per role. See [Frontend](#frontend).
 - **API calls:** a single Axios instance in `auth/authApi.ts` with `baseURL = VITE_API_BASE_URL` and `withCredentials: true`.
 - **Session state:** after login, the user object (`id`, `email`, `orgType`, `organisationId`) is stored in `localStorage` under `user`. This only decides which pages and links to show. The server re-checks every request from the cookie.
 - **Styling:** Tailwind CSS.
-## Dates and time zones
+### Dates and time zones
  
 - The server container runs with `TZ=UTC`, so timestamps and `DATE` values are handled in UTC all year.
 - Calendar dates (`deadline`, `start_date`, `end_date`) are sent to the API as `YYYY-MM-DD` strings.
 - The client shows dates as `DD/MM/YYYY` with `utils/formatDate.ts`, using the browser's local time zone. BOSM is used in the UK, so this means UK time.
 - `formatDate.test.ts` covers UK summer time (BST) and another time zone.
+[Back to top](#basic-online-skills-manager-bosm)
  
-
 ---
-
-# Database Schema
+ 
+## Database Schema
  
 BOSM uses **PostgreSQL**. The full schema is in [`server/src/data/data-schema.sql`](https://github.com/CodeYourFuture/Basic-Online-Skills-Manager/blob/main/server/src/data/data-schema.sql). All primary keys are UUIDs generated by `gen_random_uuid()` (from the `pgcrypto` extension).
  
-## Relationships
+### Relationships
  
 ```mermaid
 erDiagram
@@ -495,12 +471,27 @@ erDiagram
     }
     courses {
         uuid id PK
+        text course_name
         uuid commercial_org_id FK
         uuid outreach_org_id FK
-        text status
+        text account_name
+        text contract_name
+        int trainee_target
         date deadline
+        text city
+        text status
         date start_date
         date end_date
+        text venue_address
+        text contact_name
+        text contact_email
+        text client_group_description
+        text tech_level
+        text goal
+        text lunch_arrangement
+        text expenses_notes
+        text note
+        timestamptz created_at
     }
     audit_log {
         uuid id PK
@@ -516,12 +507,13 @@ erDiagram
         text token_hash UK
         timestamptz expires_at
         timestamptz used_at
+        timestamptz created_at
     }
 ```
  
-## Tables
+### Tables
  
-### `organisations`
+#### `organisations`
  
 Every partner, and CYF itself.
  
@@ -534,7 +526,7 @@ Every partner, and CYF itself.
 | `email_domain` | TEXT | Required, unique, for example `company.com` |
 | `created_at` | TIMESTAMPTZ | Defaults to now |
  
-### `users`
+#### `users`
  
 People who can log in. A user's role comes from their organisation's `type`.
  
@@ -547,7 +539,7 @@ People who can log in. A user's role comes from their organisation's `type`.
 | `created_at` | TIMESTAMPTZ | Defaults to now |
 | `last_login_at` | TIMESTAMPTZ | Updated on each successful login |
  
-### `courses`
+#### `courses`
  
 One row per course, from request to completion.
  
@@ -561,7 +553,7 @@ One row per course, from request to completion.
 | `trainee_target` | INTEGER | Commercial partner | Required, must be more than 0 |
 | `deadline` | DATE | Commercial partner | Required |
 | `city` | TEXT | Commercial partner | Required |
-| `status` | TEXT | System and CYF staff | Defaults to `request_pending`. See [[Course Lifecycle]]. |
+| `status` | TEXT | System and CYF staff | Defaults to `request_pending`. See [Course Lifecycle](#course-lifecycle). |
 | `outreach_org_id` | UUID | Outreach partner (claim) | References `organisations`. NULL until claimed. |
 | `start_date` | DATE | Outreach partner (claim) | |
 | `end_date` | DATE | System | Set to start date + 21 days when claimed |
@@ -578,7 +570,7 @@ One row per course, from request to completion.
  
 Organisations referenced by a course can't be deleted (`ON DELETE RESTRICT`).
  
-### `audit_log`
+#### `audit_log`
  
 A record of every change made through the app.
  
@@ -602,9 +594,9 @@ Actions currently recorded:
 | `user.created` | CYF staff add a user |
 | `Updated status to Active` / `Updated status to Inactive` | CYF staff activate or deactivate a user |
  
-### `login_tokens`
+#### `login_tokens`
  
-Single-use magic link tokens. See [[Authentication]].
+Single-use magic link tokens. See [Authentication](#authentication).
  
 | Column | Type | Notes |
 |---|---|---|
@@ -615,19 +607,19 @@ Single-use magic link tokens. See [[Authentication]].
 | `used_at` | TIMESTAMPTZ | Set when the link is used. NULL means unused. |
 | `created_at` | TIMESTAMPTZ | Defaults to now |
  
-## Data rules
+### Data rules
  
 - **No real personal data outside production.** Development and staging databases use fake organisations and emails only.
 - Dates without a time (`deadline`, `start_date`, `end_date`) use the `DATE` type. Moments in time use `TIMESTAMPTZ`.
+[Back to top](#basic-online-skills-manager-bosm)
  
-
 ---
-
-# Course Lifecycle
+ 
+## Course Lifecycle
  
 Every course has a `status`, defined by the `CourseStatus` enum in `@bosm/shared`.
  
-## Status flow
+### Status flow
  
 ```mermaid
 stateDiagram-v2
@@ -640,7 +632,7 @@ stateDiagram-v2
     course_completed --> [*]
 ```
  
-## Who does what
+### Who does what
  
 | Step | Status after | Who | Where in the app | Endpoint |
 |---|---|---|---|---|
@@ -653,7 +645,7 @@ stateDiagram-v2
  
 Every step writes an entry to the `audit_log`.
  
-## Rules enforced by the server
+### Rules enforced by the server
  
 - **New requests always start as `request_pending`.** The client can't choose the status.
 - **Only open courses can be claimed.** Claiming fails with `409` if the course isn't `request_open` or already has an outreach partner.
@@ -661,7 +653,7 @@ Every step writes an entry to the `audit_log`.
 - **Staff can set** `request_open`, `request_confirmed`, `course_running` and `course_completed` through `PATCH /course/:id/status`. Any other value returns `400`.
 - **`request_claimed` can only be reached by claiming.** Staff can't set it directly.
 - `request_cancelled` exists in the enum and has a status colour, but no endpoint currently sets it. The Request Pipeline hides cancelled courses.
-## Who can see a course
+### Who can see a course
  
 | Role | Can see |
 |---|---|
@@ -669,17 +661,19 @@ Every step writes an entry to the `audit_log`.
 | Commercial partner | Only courses their organisation requested |
 | Outreach partner | Open opportunities (`request_open`), plus the courses their organisation hosts |
  
-## Status colours
+### Status colours
  
 The badge colour for each status is set in `client/src/lib/constants/statusStyles.ts`. The label is the status with underscores replaced by spaces, for example `course running`.
  
+[Back to top](#basic-online-skills-manager-bosm)
+ 
 ---
-
-# Authentication
+ 
+## Authentication
  
 BOSM has **no passwords**. Users log in with a **magic link** sent to their email. After that, a **JWT session token** in an **httpOnly cookie** proves who they are on every request.
  
-## Login flow
+### Login flow
  
 ```mermaid
 sequenceDiagram
@@ -708,7 +702,7 @@ sequenceDiagram
     C->>U: Go to the role's dashboard
 ```
  
-## Step 1: Request a link
+### Step 1: Request a link
  
 `POST /auth/magic-link` with `{ "email": "..." }`
  
@@ -718,14 +712,14 @@ sequenceDiagram
   1. creates a random 32-byte token
   2. stores only its **SHA-256 hash** in `login_tokens`, with `expires_at` = now + 5 minutes
   3. sends the raw token in a link: `${CLIENT_URL}/verify?token=<token>`
-### Where the link goes
+#### Where the link goes
  
 | Environment | `NODE_ENV` | What happens |
 |---|---|---|
 | Local development | not `production` | The link is **printed in the server terminal** |
 | Staging and production | `production` | The link is **emailed through AWS SES** (region `eu-west-1`, from `noreply@cyf.academy`) |
  
-## Step 2: Verify the link
+### Step 2: Verify the link
  
 The `/verify` page reads the token from the URL and calls `POST /auth/verify` with `{ "token": "..." }`. The server also accepts `GET /auth/verify?token=...`.
  
@@ -745,7 +739,7 @@ If all checks pass, the server:
 5. returns the user and a `redirectRoute`
 The verify page uses a `useRef` guard so React Strict Mode doesn't send the single-use token twice in development.
  
-### Redirect after login
+#### Redirect after login
  
 | Organisation type | `redirectRoute` | Lands on |
 |---|---|---|
@@ -753,7 +747,7 @@ The verify page uses a `useRef` guard so React Strict Mode doesn't send the sing
 | `outreach` | `/outreach-partner` | Find Opportunities |
 | `cyf_staff` | `/cyf-staff` | Request Pipeline |
  
-## The session cookie
+### The session cookie
  
 | Setting | Production | Local | Why |
 |---|---|---|---|
@@ -764,7 +758,7 @@ The verify page uses a `useRef` guard so React Strict Mode doesn't send the sing
  
 The client sends the cookie automatically because Axios uses `withCredentials: true`. The server's CORS settings allow credentials only from `CLIENT_URL`.
  
-## Protecting routes on the server
+### Protecting routes on the server
  
 Every protected route uses `authorizeRole(role)` from `middleware/authMiddleware.ts`:
  
@@ -773,19 +767,19 @@ Every protected route uses `authorizeRole(role)` from `middleware/authMiddleware
 3. **Looks the user up in the database** on every request. If the user is missing or inactive: `401`, `redirectRoute: "/login"`. This means deactivating a user takes effect immediately, even while their JWT is still valid.
 4. Compares the organisation type with the required role. If it doesn't match: `403`, `redirectRoute: "/"`.
 5. Puts the user on `req.user` (`id`, `email`, `orgType`, `organisationId`) and calls the handler.
-Handlers also scope data to `req.user.organisationId`, so partners only see their own organisation's data. See [[API Reference]].
+Handlers also scope data to `req.user.organisationId`, so partners only see their own organisation's data. See [API Reference](#api-reference).
  
-## Protecting routes on the client
+### Protecting routes on the client
  
 - `ProtectedRoute` reads `user` from `localStorage`. With no user it redirects to `/login`. With the wrong role it redirects to `/`, and `HomePage` then sends the user to their own dashboard.
 - The Axios interceptor follows the `redirectRoute` from any `401` or `403` response.
 The client checks are for navigation only. **The server is the real security boundary**: changing `localStorage` doesn't give access to any data.
  
-## Logout
+### Logout
  
 `POST /auth/logout` clears the `token` cookie. The sidebar's **Logout** button calls it, removes `user` from `localStorage`, and goes to `/login`.
  
-## Related settings
+### Related settings
  
 | Variable | Used for |
 |---|---|
@@ -793,17 +787,18 @@ The client checks are for navigation only. **The server is the real security bou
 | `CLIENT_URL` | The link in the email, and the allowed CORS origin |
 | `NODE_ENV` | `production` turns on email sending, the secure cookie and database SSL |
  
-
+[Back to top](#basic-online-skills-manager-bosm)
+ 
 ---
-
-# API Reference
+ 
+## API Reference
  
 All routes are defined in `server/src/app.ts` and `server/src/auth/auth.router.ts`. Handlers live in `server/src/api/`.
  
 - **Base URL:** `http://localhost:3000` locally. In production, the backend URL is set in the client's `VITE_API_BASE_URL`.
-- **Auth:** protected routes need the `token` cookie set at login. See [[Authentication]].
+- **Auth:** protected routes need the `token` cookie set at login. See [Authentication](#authentication).
 - **Interactive docs:** Swagger UI at `/docs` on the server.
-## Summary
+### Summary
  
 | Method | Path | Role | Purpose |
 |---|---|---|---|
@@ -831,7 +826,7 @@ All routes are defined in `server/src/app.ts` and `server/src/auth/auth.router.t
 | GET | `/outreach/courses` | Outreach partner | Courses own organisation hosts |
 | GET | `/course-details/outreach/:id` | Outreach partner | Details of an open or own course |
  
-## Common responses
+### Common responses
  
 | Status | Meaning | Body |
 |---|---|---|
@@ -844,27 +839,27 @@ All routes are defined in `server/src/app.ts` and `server/src/auth/auth.router.t
  
 ---
  
-## Public and auth
+### Public and auth
  
-### `GET /health`
+#### `GET /health`
 Returns `200` `{ "ok": true, "message": "Server is healthy" }`. Useful for uptime and deployment checks.
  
-### `POST /auth/magic-link`
+#### `POST /auth/magic-link`
 Body: `{ "email": "user@example.com" }`
 - `200` `{ "message": "If an account exists, a link has been sent." }`. Always the same response, to prevent email enumeration.
 - `400` if the email is invalid.
-### `POST /auth/verify` and `GET /auth/verify?token=...`
+#### `POST /auth/verify` and `GET /auth/verify?token=...`
 Body (POST): `{ "token": "<raw token>" }`
 - `200` `{ "message": "Authentication successful.", "user": { id, email, orgType, organisationId }, "redirectRoute": "/cyf-staff" }`, and sets the `token` cookie.
 - `400` `{ "error": "Token is required." | "Invalid or expired link." | "Link has already been used." | "Link has expired." }`
-### `POST /auth/logout`
+#### `POST /auth/logout`
 Clears the cookie. `200` `{ "message": "Logged out successfully" }`.
  
 ---
  
-## CYF staff
+### CYF staff
  
-### `GET /course-pipeline`
+#### `GET /course-pipeline`
 All courses except cancelled ones, grouped by status and sorted by start date (no date last).
  
 ```json
@@ -878,17 +873,17 @@ All courses except cancelled ones, grouped by status and sorted by start date (n
 }
 ```
  
-### `GET /course-details/staff/:id`
+#### `GET /course-details/staff/:id`
 `200` `{ "data": <course row + commercial_org + outreach_org> }`, or `404`.
  
-### `PATCH /course/:id/status`
+#### `PATCH /course/:id/status`
 Body: `{ "status": "request_open" | "request_confirmed" | "course_running" | "course_completed" }`
 - `200` with the updated course. Writes `course.status_changed` to the audit log.
 - `400` for any other status, `404` if the course doesn't exist.
-### `GET /organisations`
+#### `GET /organisations`
 `200` array of `{ id, organisation_name, type, city, email_domain }`, sorted by name.
  
-### `POST /addPartner`
+#### `POST /addPartner`
 Body:
 ```json
 { "organisation_name": "Acme", "type": "commercial", "email_domain": "acme.com", "city": "London" }
@@ -898,31 +893,31 @@ Body:
 - The name and domain are stored in lowercase.
 - `201` `{ "organisation": { ... } }`. Writes `create_organisation` to the audit log.
 - `409` if the name or domain already exists.
-### `GET /users`
+#### `GET /users`
 `200` array of `{ id, email, organisation_name, is_active, last_login_at }`, sorted by organisation name.
  
-### `POST /partners/:id/users`
+#### `POST /partners/:id/users`
 Body: `{ "email": "person@acme.com" }`. The organisation comes from the URL, never the body.
 - `201` `{ id, email, organisation_id }`. Writes `user.created` to the audit log.
 - `404` if the organisation doesn't exist, `409` if the email is already used.
-### `PATCH /users/:id/status`
+#### `PATCH /users/:id/status`
 Body: `{ "is_active": true | false }`
 - `200` `{ "message": "User status updated and logged successfully" }`. Writes `Updated status to Active` or `Updated status to Inactive` to the audit log.
 - `404` if the user doesn't exist.
 - A deactivated user is blocked on their next request, even if their session hasn't expired.
-### `GET /audit-log`
+#### `GET /audit-log`
 `200` array of `{ id, user_id, user_email, action, entity_type, entity_id, created_at }`, newest first.
  
 ---
  
-## Commercial partner
+### Commercial partner
  
-### `GET /commercial-dashboard`
+#### `GET /commercial-dashboard`
 Courses requested by the user's own organisation, newest deadline first.
  
 `200` `{ "data": [ { id, course_name, account_name, contract_name, trainee_target, deadline, city, status, start_date, end_date, outreach_partner } ] }`
  
-### `POST /commercial/requestedNewCourses`
+#### `POST /commercial/requestedNewCourses`
 Body:
 ```json
 { "account_name": "...", "contract_name": "...", "city": "London", "trainee_target": 20, "deadline": "2027-01-11" }
@@ -930,19 +925,19 @@ Body:
 - `trainee_target` must be a positive whole number. `deadline` must be `YYYY-MM-DD`.
 - The course is created as `request_pending` for the user's organisation.
 - `201` with the new course. Writes `course_request.created` to the audit log.
-### `GET /course-details/commercial/:id`
+#### `GET /course-details/commercial/:id`
 `200` `{ "data": <course> }` only if the course belongs to the user's organisation. Otherwise `403`, or `404` if it doesn't exist.
  
 ---
  
-## Outreach partner
+### Outreach partner
  
-### `GET /opportunities`
+#### `GET /opportunities`
 All `request_open` courses, soonest deadline first.
  
 `200` array of `{ id, city, trainee_target, status, deadline, commercial_org }`
  
-### `POST /courses/:id/claim`
+#### `POST /courses/:id/claim`
 Body:
 ```json
 {
@@ -961,28 +956,29 @@ Body:
 - Sets `outreach_org_id` to the user's organisation, `status` to `request_claimed`, and `end_date` to start date + 21 days.
 - `201` on success. Writes `course.claimed` to the audit log.
 - `404` if the course doesn't exist. `409` if it's already claimed or isn't `request_open`.
-### `GET /outreach/courses`
+#### `GET /outreach/courses`
 Courses hosted by the user's organisation, by start date.
  
 `200` array of `{ id, course_name, partner_organisation, trainee_target, venue, start_date, end_date, status }`
  
-### `GET /course-details/outreach/:id`
+#### `GET /course-details/outreach/:id`
 `200` `{ "data": <course> }` if the course is `request_open` or hosted by the user's organisation. Otherwise `403`, or `404` if it doesn't exist.
  
 ---
  
-## Documenting a new endpoint
+### Documenting a new endpoint
  
 Swagger reads `@swagger` comment blocks from `server/src/api/*.ts`. When you add an endpoint, add a comment block above the handler, and add a schema to `server/src/lib/swagger.ts` if it uses a new entity. The full guide is in [`server/src/api/README.md`](https://github.com/CodeYourFuture/Basic-Online-Skills-Manager/blob/main/server/src/api/README.md).
  
-
+[Back to top](#basic-online-skills-manager-bosm)
+ 
 ---
-
-# Frontend
+ 
+## Frontend
  
 The client is a React single-page app in `client/`. All routes are defined in `client/src/App.tsx`.
  
-## Routes
+### Routes
  
 | Path | Who | Page |
 |---|---|---|
@@ -1000,7 +996,7 @@ The client is a React single-page app in `client/`. All routes are defined in `c
  
 `/commercial-partner`, `/outreach-partner` and `/cyf-staff` on their own redirect to the first page of that section.
  
-### How protection works
+#### How protection works
  
 ```
 <Routes>
@@ -1011,17 +1007,17 @@ The client is a React single-page app in `client/`. All routes are defined in `c
     <ProtectedRoute allowedRoles=[cyf_staff]>   /cyf-staff/*
 ```
  
-`ProtectedRoute` reads the `user` saved in `localStorage` at login. See [Authentication](Authentication#protecting-routes-on-the-client).
+`ProtectedRoute` reads the `user` saved in `localStorage` at login. See [Authentication](#protecting-routes-on-the-client).
  
-## Pages by role
+### Pages by role
  
-### Login
+#### Login
  
 - **Login** (`/login`): one email field and a **Send Login Link** button. After sending, it shows **Check your inbox**. The link is emailed in production, or printed in the server terminal locally.
 - **Verify** (`/verify?token=...`): verifies the token, saves the user, and redirects to the dashboard. It shows an error and a link back to login if the token is missing, used or expired.
 ![Login page](https://github.com/CodeYourFuture/Basic-Online-Skills-Manager/blob/main/docs/screenshots/Login.png?raw=true)
  
-### Commercial partner
+#### Commercial partner
  
 | Page | What it does | API |
 |---|---|---|
@@ -1030,7 +1026,7 @@ The client is a React single-page app in `client/`. All routes are defined in `c
  
 ![Requested Courses](https://github.com/CodeYourFuture/Basic-Online-Skills-Manager/blob/main/docs/screenshots/Requested%20Courses.png?raw=true)
  
-### Outreach partner
+#### Outreach partner
  
 | Page | What it does | API |
 |---|---|---|
@@ -1039,7 +1035,7 @@ The client is a React single-page app in `client/`. All routes are defined in `c
  
 ![Available Opportunities](https://github.com/CodeYourFuture/Basic-Online-Skills-Manager/blob/main/docs/screenshots/Available%20Opportunities.png?raw=true)
  
-### CYF staff
+#### CYF staff
  
 | Page | What it does | API |
 |---|---|---|
@@ -1052,7 +1048,7 @@ The client is a React single-page app in `client/`. All routes are defined in `c
  
 More screenshots are in [`SCREENSHOTS.md`](https://github.com/CodeYourFuture/Basic-Online-Skills-Manager/blob/main/SCREENSHOTS.md).
  
-## Shared components
+### Shared components
  
 | Component | Where | Purpose |
 |---|---|---|
@@ -1067,14 +1063,14 @@ More screenshots are in [`SCREENSHOTS.md`](https://github.com/CodeYourFuture/Bas
 | `LicencesLink` | `components/LicencesLink.tsx` | Opens `/third-party-licences.txt` |
 | `PrivacyLink` | `components/PrivacyLink.tsx` | Opens the CYF privacy policy |
  
-## Navigation links
+### Navigation links
  
 The sidebar links come from `client/src/lib/constants/navLinks.ts`. The sidebar only shows links that start with the user's role path, such as `/cyf-staff/`. To add a page:
  
 1. Create the page in `pages/<role>/` and export it from that folder's `index.ts`.
 2. Add a `<Route>` inside the right role section in `App.tsx`.
 3. Add an entry to `navLinks.ts`.
-## Helpers and constants
+### Helpers and constants
  
 | File | Purpose |
 |---|---|
@@ -1086,20 +1082,21 @@ The sidebar links come from `client/src/lib/constants/navLinks.ts`. The sidebar 
 | `lib/constants/tableHeaderStyle.ts` | Shared table header classes |
 | `data/dataType.ts` | Client types, and a re-export of the shared enums |
  
-## Licences and privacy
+### Licences and privacy
  
 - `vite build` generates **`third-party-licences.txt`** in `dist/` (configured in `vite.config.ts` under `build.license`). It lists the licences of every library in the bundle. The sidebar's **Licences** link opens it, and `LicencesBuild.test.ts` checks it's generated.
 - The sidebar's **Privacy** link opens CYF's privacy policy at https://codeyourfuture.io/privacy-policy/.
+[Back to top](#basic-online-skills-manager-bosm)
  
 ---
-
-# Testing and CI
+ 
+## Testing and CI
  
 Both apps use **Vitest**. The server adds **Supertest** for HTTP tests, and the client adds **Testing Library** with **jsdom**.
  
-## Running tests locally
+### Running tests locally
  
-### Server
+#### Server
  
 ```bash
 cd server
@@ -1110,7 +1107,7 @@ npm run test:run   # run once
 - Config: `server/vitest.config.ts` (Node environment, globals on).
 - The config sets a fixed test `JWT_SECRET`, so no real secret is needed.
 - **No database is needed.** Tests mock `pg` with `vi.mock("../data/connection")`.
-### Client
+#### Client
  
 ```bash
 cd client
@@ -1120,9 +1117,9 @@ npm run test:run   # build, then run once
  
 - Config: the `test` section of `client/vite.config.ts` (jsdom, globals, setup file `src/test/setup.ts`).
 - Both scripts run `npm run build` first, because `LicencesBuild.test.ts` checks the generated `dist/third-party-licences.txt`.
-## What's covered
+### What's covered
  
-### Server (`server/src/test/`)
+#### Server (`server/src/test/`)
  
 | Test file | Covers |
 |---|---|
@@ -1149,7 +1146,7 @@ Many tests deliberately simulate a database failure to check the `500` response,
 | `mockAuth.ts` → `mockAuthUserLookup()` | Fakes the user lookup done by `authorizeRole`, with a default staff user |
 | `testSecret.ts` | The JWT secret used in tests. Must match `vitest.config.ts`. |
  
-### Client (`client/src/**/*.test.tsx`)
+#### Client (`client/src/**/*.test.tsx`)
  
 | Test file | Covers |
 |---|---|
@@ -1161,7 +1158,7 @@ Many tests deliberately simulate a database failure to check the `500` response,
 | `utils/formatDate.test.ts` | Date formatting, including UK summer time (BST) and another time zone |
 | `LicencesBuild.test.ts` | The build generates the licence file |
  
-## Continuous integration
+### Continuous integration
  
 Two GitHub Actions workflows in `.github/workflows/` run on every **pull request into `main` or `staging`**, and on every **push to `staging`**:
  
@@ -1172,17 +1169,18 @@ Two GitHub Actions workflows in `.github/workflows/` run on every **pull request
  
 A pull request should only be merged when both workflows pass.
  
-## Writing tests
+### Writing tests
  
 - Put server tests in `server/src/test/`, named after the handler (`<handler>.test.ts`).
 - Mock the database. Never connect to a real one in tests.
 - Prefer `withMockedQueries()` over chains of `mockResolvedValueOnce`, so tests don't break when query order changes.
 - For write endpoints, test the success path, validation errors, and that a database error triggers `ROLLBACK` and releases the client.
 - Put client tests next to the component (`Component.test.tsx`), and test what the user sees and does.
+[Back to top](#basic-online-skills-manager-bosm)
  
 ---
-
-# Deployment
+ 
+## Deployment
  
 BOSM runs as **two Docker containers** on CYF's **Coolify** platform: one for the client and one for the server, each with a PostgreSQL database.
  
@@ -1199,7 +1197,7 @@ flowchart LR
     BE -->|production email| SES[AWS SES]
 ```
  
-## Environments
+### Environments
  
 | Environment | Branch | Database | Data |
 |---|---|---|---|
@@ -1210,18 +1208,18 @@ flowchart LR
 - **Production URL:** https://bosm.hosted.codeyourfuture.io
 - Staging runs on a separate Coolify server from production, so testing never touches real data.
 - Environment-specific values (URLs, secrets, database connections) live in **Coolify environment variables**, never in the code. The same code runs in every environment.
-## Docker images
+### Docker images
  
 Both Dockerfiles are **multi-stage** and must be built from the **repo root**, because they need the `shared/` workspace as well as their own folder.
  
-### Server (`server/Dockerfile`)
+#### Server (`server/Dockerfile`)
  
 | Stage | What happens |
 |---|---|
 | **builder** (`node:24-alpine`) | Copies the root, `shared` and `server` package files → `npm ci` → copies the source → builds `shared`, then `server` |
 | **production** (`node:24-alpine`) | Sets `TZ=UTC` → installs production dependencies only → copies `shared/dist` and `server/dist` from the builder → runs as the non-root `node` user → `node dist/index.js` on port 3000 |
  
-### Client (`client/Dockerfile`)
+#### Client (`client/Dockerfile`)
  
 | Stage | What happens |
 |---|---|
@@ -1230,11 +1228,11 @@ Both Dockerfiles are **multi-stage** and must be built from the **repo root**, b
  
 The final client image contains only static files: no Node, no source code and no secrets.
  
-### `.dockerignore`
+#### `.dockerignore`
  
 The root `.dockerignore` keeps `node_modules`, `dist`, `coverage`, logs, `.git` and **all `.env` files** out of the build, so local secrets can never end up in an image. The per-folder `client/.dockerignore` and `server/.dockerignore` aren't used, because builds run from the root.
  
-### Building locally
+#### Building locally
  
 From the repo root:
  
@@ -1258,7 +1256,7 @@ docker run --rm -p 8080:8080 bosm-client
  
 Containers started with `-p` keep running until you stop them (Ctrl+C or `docker stop`). A forgotten container still holds the port, for example 3000, and will answer instead of your `npm run dev` server.
  
-## Coolify settings
+### Coolify settings
  
 Each app (frontend and backend, in both production and staging) needs these build settings under **Configuration → General → Build**:
  
@@ -1272,9 +1270,9 @@ Each app (frontend and backend, in both production and staging) needs these buil
  
 If the apps use **Watch Paths**, include `shared/**` for both, because a change in `shared` affects both apps.
  
-## Environment variables
+### Environment variables
  
-### Backend
+#### Backend
  
 | Variable | Example | Build time | Runtime | Notes |
 |---|---|---|---|---|
@@ -1290,13 +1288,13 @@ Secrets must have **Build time turned off** in Coolify. The server build doesn't
  
 If the database rejects SSL connections, add `?sslmode=disable` to the end of `DATABASE_URL`.
  
-### Frontend
+#### Frontend
  
 | Variable | Example | Build time | Runtime | Notes |
 |---|---|---|---|---|
 | `VITE_API_BASE_URL` | the backend's public URL | ✅ | ❌ | Vite bakes it into the JavaScript at build time. Changing it needs a **redeploy**, not just a restart. |
  
-## Deploying a change
+### Deploying a change
  
 Merging doesn't redeploy automatically. After a merge:
  
@@ -1309,7 +1307,7 @@ Merging doesn't redeploy automatically. After a merge:
 4. Smoke test: open the site, log in, and load a dashboard.
 If a deployment fails, Coolify keeps the previous version running. Read the deployment log, fix the cause, and redeploy.
  
-## Checks after deploying
+### Checks after deploying
  
 | What | How |
 |---|---|
@@ -1318,25 +1316,27 @@ If a deployment fails, Coolify keeps the previous version running. Read the depl
 | Login works | Request a magic link and check the email arrives |
 | Errors | Backend **Runtime Logs** in Coolify |
  
-## Time zone
+### Time zone
  
-The server image sets `ENV TZ=UTC`, so timestamps and `DATE` values are handled in UTC all year, including UK summer time. See [Architecture](Architecture#dates-and-time-zones).
+The server image sets `ENV TZ=UTC`, so timestamps and `DATE` values are handled in UTC all year, including UK summer time. See [Architecture](#dates-and-time-zones).
  
-## Database
+### Database
  
 - The schema is in `server/src/data/data-schema.sql`. Run it once on a new, empty database.
 - Production and staging each have their own database in Coolify. The backend connects over Coolify's internal network.
 - Database **backups** use Coolify's built-in backups on the database resource (**Backups** tab): scheduled `pg_dump` copies, stored off the server in S3. Test a restore into a throwaway database from time to time.
 - Keep connection details, hosts and ports in Coolify, and share them privately only. **Never put them in the repo, the wiki, issues or pull requests.** The repo is public.
-## Logs
+### Logs
  
 Application logs are in Coolify, under each app's **Runtime Logs**.
  
----
-
-# Contributing
+[Back to top](#basic-online-skills-manager-bosm)
  
-## Workflow
+---
+ 
+## Contributing
+ 
+### Workflow
  
 ```mermaid
 flowchart LR
@@ -1356,13 +1356,13 @@ git checkout -b <issue-number>-<short-description>
 ```
 3. **Make your change**, with tests. Run `npm run format` before committing.
 4. **Open a pull request into `staging`.** Once it's approved and merged, redeploy staging and test your change there.
-5. **Open a pull request from the same branch into `main`.** Once it's approved and merged, redeploy production. See [Deployment](Deployment#deploying-a-change).
+5. **Open a pull request from the same branch into `main`.** Once it's approved and merged, redeploy production. See [Deployment](#deploying-a-change).
 Rules:
 - **Never commit directly to `main`.** It's protected.
 - **Don't merge your own pull request.** Every PR needs at least one approval.
-- Both CI workflows must pass. See [[Testing and CI]].
+- Both CI workflows must pass. See [Testing and CI](#testing-and-ci).
 - Don't merge `staging` into `main`. Always merge your own branch, so `main` only gets reviewed changes.
-## Pull requests
+### Pull requests
  
 Every PR should include:
  
@@ -1375,17 +1375,17 @@ Before asking for a review:
 - [ ] Code is formatted (`npm run format`)
 - [ ] New endpoints have Swagger comments
 - [ ] No secrets, `.env` files, server addresses or real personal data in the code, PR or screenshots
-### Changes that need extra care
+#### Changes that need extra care
  
 | If you change... | Also... |
 |---|---|
 | `shared/index.ts` | Rebuild it (`npm run build -w shared`), and test and redeploy **both** apps |
 | A `Dockerfile` | Build the image locally from the repo root, and check whether the Coolify settings need updating |
 | The database schema | Update `data-schema.sql`, write the SQL needed to change existing databases, and include it in the PR |
-| Environment variables | Update [[Getting Started]] and [[Deployment]], and tell whoever manages Coolify |
-| An endpoint | Update its Swagger comment and the [[API Reference]] |
+| Environment variables | Update [Getting Started](#getting-started) and [Deployment](#deployment), and tell whoever manages Coolify |
+| An endpoint | Update its Swagger comment and the [API Reference](#api-reference) |
  
-## Commit messages
+### Commit messages
  
 Keep them short and clear. Suggested format:
  
@@ -1397,26 +1397,27 @@ chore: bump dependencies
 test: add claim opportunity tests
 ```
  
-## Code style
+### Code style
  
 - TypeScript everywhere, with `strict` on.
 - **Prettier** for formatting (`npm run format`) and **ESLint** for the client (`npm run lint`).
 - **Server:** one handler per file in `src/api/`. Validate input with Zod. Use parameterised SQL (`$1`). Wrap writes in a transaction with an `audit_log` entry. Return generic `500` errors and log the details.
 - **Client:** pages in `pages/<role>/`, reusable pieces in `components/`, all API calls through the shared `api` instance from `auth/authApi.ts`, and Tailwind for styling.
 - Use the enums from `@bosm/shared` instead of typing status or role strings by hand.
-## Documenting endpoints
+### Documenting endpoints
  
 Add a `@swagger` comment block above each new handler in `server/src/api/`, and a schema in `server/src/lib/swagger.ts` for any new entity. Check it at http://localhost:3000/docs. The full guide is in [`server/src/api/README.md`](https://github.com/CodeYourFuture/Basic-Online-Skills-Manager/blob/main/server/src/api/README.md).
  
-## Security and data
+### Security and data
  
 - **Never commit secrets.** `.env` files are git-ignored, so keep it that way.
 - **No real personal data outside production.** Use fake emails and organisations in development, staging, tests and screenshots.
 - **Don't share connection details** (database URLs, hosts, ports, keys) in issues, PRs, the wiki or Slack channels. Send them privately.
+[Back to top](#basic-online-skills-manager-bosm)
  
 ---
-
-# Glossary
+ 
+## Glossary
  
 | Term | Meaning |
 |---|---|
@@ -1431,12 +1432,12 @@ Add a `@swagger` comment block above each new handler in `server/src/api/`, and 
 | **Opportunity** | A published course request (`request_open`) that outreach partners can claim |
 | **Claim** | An outreach partner taking an opportunity, and adding the venue, start date and contact details |
 | **Request Pipeline** | The CYF staff dashboard showing all active courses grouped by status |
-| **Course status** | `CourseStatus` enum. See [[Course Lifecycle]]. |
+| **Course status** | `CourseStatus` enum. See [Course Lifecycle](#course-lifecycle). |
 | **Account name / contract name** | Commercial details entered with a course request |
 | **Trainee target** | How many trainees the course aims for |
 | **Deadline** | The date a commercial partner sets on a course request. Opportunities are listed soonest deadline first. |
-| **Audit log** | The record of who changed what and when. See [Database Schema](Database-Schema#audit_log). |
-| **Magic link** | A one-time login link emailed to the user. Valid for 5 minutes. See [[Authentication]]. |
+| **Audit log** | The record of who changed what and when. See [Database Schema](#audit_log). |
+| **Magic link** | A one-time login link emailed to the user. Valid for 5 minutes. See [Authentication](#authentication). |
 | **JWT** | JSON Web Token: the signed session token, valid for 24 hours |
 | **httpOnly cookie** | A cookie JavaScript can't read. Holds the JWT. |
 | **Email enumeration** | Finding out which emails are registered from different responses. BOSM always gives the same response. |
@@ -1449,4 +1450,5 @@ Add a `@swagger` comment block above each new handler in `server/src/api/`, and 
 | **Swagger** | Interactive API documentation at `/docs` on the server |
 | **PII** | Personally identifiable information, such as names and emails. Only allowed in production. |
  
-
+[Back to top](#basic-online-skills-manager-bosm)
+ 
