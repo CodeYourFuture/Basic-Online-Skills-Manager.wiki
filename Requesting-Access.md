@@ -6,7 +6,7 @@ BOSM is invite-only and does not have a public "Sign Up" page. All accounts are 
 
 ## 1. How to Request Access (CYF Staff, Commercial Partner or Outreach Partner)
 
-Send a message to **`[CYF Staff contact email]`** with the following details:
+Send a message to **`[CYF Staff contact]`** with the following details:
 
 1. **Your email address** (this is what you will use to log in)
 2. **Your role:**
